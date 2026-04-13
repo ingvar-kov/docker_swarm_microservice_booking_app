@@ -31,26 +31,26 @@
 
 ### 1. Клонирование репозитория
 
-```bash
-git clone https://github.com/ingvar-kov/docker_swarm_microservice_booking_app.git
-cd docker_swarm_microservice_booking_app
+`git clone https://github.com/ingvar-kov/docker_swarm_microservice_booking_app.git`
+`cd docker_swarm_microservice_booking_app`
 
 ### 2. Запуск виртуальных машин
 bash
 
-vagrant up
+`vagrant up`
 
 После поднятия ВМ будет автоматически инициализирован Docker Swarm.
+
 ### 3. Деплой стеков
 bash
 
-# Деплой микросервисного приложения
-docker stack deploy -c docker-compose-app.yml app
+`# Деплой микросервисного приложения`
+`docker stack deploy -c docker-compose-app.yml app`
 
-# Деплой стека мониторинга
-docker stack deploy -c docker-compose-monitoring.yml monitoring
+`# Деплой стека мониторинга`
+`docker stack deploy -c docker-compose-monitoring.yml monitoring`
 
-📊 Метрики приложения (Micrometer)
+### 📊 Метрики приложения (Micrometer)
 
 В сервисы добавлены счётчики:
 Метрика	Где считается
@@ -62,7 +62,8 @@ docker stack deploy -c docker-compose-monitoring.yml monitoring
 
 Метрики доступны в Prometheus по адресу:
 http://<any-node-ip>:9090
-🖥️ Стек мониторинга
+
+### 🖥️ Стек мониторинга
 
 Сервисы, развёрнутые в стеке monitoring:
 Сервис	Порт	Назначение
@@ -80,7 +81,7 @@ Alertmanager	9093	Обработка алертов
 
     Grafana: http://localhost:3000 (логин/пароль по умолчанию: admin/admin)
 
-📈 Дашборд Grafana
+### 📈 Дашборд Grafana
 
 Создан дашборд Monitoring, на котором отображаются:
 
@@ -106,7 +107,7 @@ Alertmanager	9093	Обработка алертов
 
     Логи приложения ({com_docker_stack_namespace="app"})
 
-🚨 Алертинг (Alertmanager)
+### 🚨 Алертинг (Alertmanager)
 Правила алертов (prometheus/alerts.yml)
 Условие	Описание
 (node_memory_MemAvailable_bytes / 1024 / 1024) < 100	Свободной памяти менее 100 Мб
@@ -128,9 +129,9 @@ CPU сервиса > 10%	Превышение нагрузки на микрос
 
 bash
 
-docker service logs monitoring_alertmanager
+`docker service logs monitoring_alertmanager`
 
-🧪 Тестирование
+### 🧪 Тестирование
 
     Все сервисы стека app и monitoring запущены и работают стабильно
 
@@ -140,7 +141,7 @@ docker service logs monitoring_alertmanager
 
     Алерты приходят на почту при превышении порогов
 
-🧰 Используемые технологии
+### 🧰 Используемые технологии
 
     Java + Spring Boot
 
@@ -156,7 +157,7 @@ docker service logs monitoring_alertmanager
 
     Node Exporter, cAdvisor, Blackbox Exporter
 
-📂 Структура проекта
+### 📂 Структура проекта
 text
 
 .

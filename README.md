@@ -31,27 +31,27 @@ The project implements:
 
 ### 1. Clone the Repository
 
-```bash
-git clone https://github.com/ingvar-kov/docker_swarm_microservice_booking_app.git
-cd docker_swarm_microservice_booking_app
+`git clone https://github.com/ingvar-kov/docker_swarm_microservice_booking_app.git`
+`cd docker_swarm_microservice_booking_app`
 
 ### 2. Start Virtual Machines
 
 bash
 
-vagrant up
-
+`vagrant up`
+`
 After the VMs are up, Docker Swarm will be automatically initialized.
+
 ### 3. Deploy Stacks
 bash
 
-# Deploy microservices application
-docker stack deploy -c docker-compose-app.yml app
+`# Deploy microservices application`
+`docker stack deploy -c docker-compose-app.yml app`
 
-# Deploy monitoring stack
-docker stack deploy -c docker-compose-monitoring.yml monitoring
+`# Deploy monitoring stack`
+`docker stack deploy -c docker-compose-monitoring.yml monitoring`
 
-📊 Application Metrics (Micrometer)
+### 📊 Application Metrics (Micrometer)
 
 The following counters have been added to the services:
 Metric	Location
@@ -63,7 +63,8 @@ Authentication requests	session-service/SessionServiceImplementation.java
 
 Metrics are available in Prometheus at:
 http://<any-node-ip>:9090
-🖥️ Monitoring Stack
+
+### 🖥️ Monitoring Stack
 
 Services deployed in the monitoring stack:
 Service	Port	Purpose
@@ -81,7 +82,7 @@ Verification
 
     Grafana: http://localhost:3000 (default login/password: admin/admin)
 
-📈 Grafana Dashboard
+### 📈 Grafana Dashboard
 
 A Monitoring dashboard has been created displaying:
 
@@ -107,7 +108,7 @@ A Monitoring dashboard has been created displaying:
 
     Application logs ({com_docker_stack_namespace="app"})
 
-🚨 Alerting (Alertmanager)
+### 🚨 Alerting (Alertmanager)
 Alert Rules (prometheus/alerts.yml)
 Condition	Description
 (node_memory_MemAvailable_bytes / 1024 / 1024) < 100	Available memory less than 100 MB
@@ -129,9 +130,9 @@ Alert Verification
 
 bash
 
-docker service logs monitoring_alertmanager
+`docker service logs monitoring_alertmanager`
 
-🧪 Testing
+### 🧪 Testing
 
     All services in app and monitoring stacks are running stably
 
@@ -141,7 +142,7 @@ docker service logs monitoring_alertmanager
 
     Alerts are received via email when thresholds are exceeded
 
-🧰 Technologies Used
+### 🧰 Technologies Used
 
     Java + Spring Boot
 
@@ -157,7 +158,7 @@ docker service logs monitoring_alertmanager
 
     Node Exporter, cAdvisor, Blackbox Exporter
 
-📂 Project Structure
+### 📂 Project Structure
 text
 
 .
